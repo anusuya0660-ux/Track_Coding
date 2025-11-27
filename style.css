@@ -1,0 +1,341 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, sans-serif;
+}
+nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 9999;
+    background: rgba(0,0,0,0.6); /* optional transparency */
+    backdrop-filter: blur(10px); /* make it look premium */
+    border-bottom: 1px solid rgba(255,255,255,0.2); 
+}
+html {
+    scroll-behavior: smooth;
+}
+nav {
+    transition: 0.3s ease;
+    padding: 20px 40px;
+}
+
+nav.shrink {
+    padding: 8px 40px;
+   background: #ff8b00;
+}
+
+
+/* NAVBAR */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 20px;
+ position:fixed;
+  background: #9b2a68;
+background: linear-gradient(90deg, rgba(155, 42, 104, 1) 0%, rgba(199, 87, 192, 1) 4%, rgba(237, 221, 83, 1) 100%);
+  color: white;
+ width:100%;
+    top:0;
+    left:0;
+    z-index:1000;
+    box-shadow:0 0 10px rgba(0,0,0,0.1);
+}
+
+
+.logo img {
+  width: 60px;
+  height: 60px;
+  cursor: pointer;
+  border-radius: 50px;
+  transition: 0.3s;
+}
+
+.nav-links {
+  list-style: none;
+  display: flex;
+  gap: 20px;
+}
+
+.nav-links a {
+  text-decoration: none;
+  color: rgb(229, 218, 218);
+  font-size: 16px;
+}
+
+/* Hamburger hidden for desktop */
+.hamburger {
+  display: none;
+  background: transparent;
+  border: none;
+  font-size: 26px;
+  color: white;
+  cursor: pointer;
+}
+
+.mobile-nav {
+    display:none;
+}
+/* Desktop nav hidden (we only use mobile menu for now) */
+.mobile-nav {
+    display:none;
+}
+
+/* FULL SCREEN MENU */
+.mobile-nav.show {
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:flex-start;
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100vh;
+    padding:40px;
+    background:black;
+    z-index:999;
+    animation:fadeIn 0.3s ease-in-out;
+}
+
+.mobile-nav a {
+    color:white;
+    text-decoration:none;
+    font-size:24px;
+    margin:20px 0;
+    transition:0.3s;
+}
+
+.mobile-nav a:hover {
+    color:#ffcc00;
+}
+
+/* BIG LOGO POPUP */
+#popupLogo {
+    position:fixed;
+    top:20px;
+    left:20px;
+    width:200px;
+    display:none;
+    z-index:2000;
+    animation:fadeInOut 1.2s ease-in-out;
+}
+
+.show-logo {
+    display:block !important;
+}
+
+/* Responsive Trigger */
+@media(max-width:768px){
+    .hamburger{
+        display:block;
+    }
+}
+/* HERO SECTION */
+.hero {
+     padding-top: 80px;
+  height: 100vh;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 18px;
+  padding: 20px;
+
+  background-image: url("./images/back.jpeg");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+
+  color: white;
+  position: relative;
+}
+
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(0,0,0,0.45);
+}
+
+.hero * {
+  z-index: 1;
+}
+.hero .content {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+    color: white;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px; /* <— This adds spacing between the text and button */
+}
+.hero .content p {
+    margin-bottom: 20px; /* space before button */
+}
+
+.login-btn {
+ padding: 18px 50px; /* bigger */
+  font-size: 20px; 
+  border: none;
+  cursor: pointer;
+  background: #9b2a68;
+background: linear-gradient(90deg, rgba(155, 42, 104, 1) 0%, rgba(199, 87, 192, 1) 4%, rgba(237, 221, 83, 1) 100%);
+  color: white;
+  border-radius: 6px;
+  margin: 0 auto;
+  width: auto !important;
+}
+
+/* CARD SECTION */
+.cards {
+  padding: 40px 20px;
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+
+.card {
+    width: 300px;
+    height: 380px;
+    padding: 20px;
+    border-radius: 15px;
+    color: white;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    text-align: center;
+    position: relative;
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+
+/* Optional overlay for better text visibility */
+.card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.4);
+    border-radius: 15px;
+    z-index: 0;
+}
+
+.card * {
+    z-index: 2;
+}
+
+.card1 {
+  background-image: url("https://img1.exportersindia.com/product_images/bc-full/dir_106/3153711/cold-drinks-1515564914-3569798.jpeg");
+}
+.card2{
+background-image: url("https://images.immediate.co.uk/production/volatile/sites/2/2019/05/Juices-4a92715.jpg?quality=90&crop=1241px,2542px,3200px,2906px&resize=708,643");
+}
+.card3{
+
+background-image: url("https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQPuhfv71FuYzu6-Iwy_7JmVyrusAlTE5W7tQ&s");}
+.btn {
+  padding: 12px 22px;
+  margin-top: 15px;
+  border: none;
+  color: aliceblue;
+  border-radius: 30px;
+  font-size: 18px;
+  font-weight: bold;
+  cursor: pointer;
+  background: #9b2a68;
+background: linear-gradient(90deg, rgba(155, 42, 104, 1) 0%, rgba(199, 87, 192, 1) 4%, rgba(237, 221, 83, 1) 100%);
+  transition: 0.3s ease;
+}
+
+.btn:hover {
+  background: #ff8b00;
+  transform: scale(1.08);
+}
+
+/* Mobile optimization */
+@media (max-width: 600px) {
+  .card {
+    height: 300px;
+  }
+
+  .btn {
+    font-size: 16px;
+    padding: 10px 20px;
+  }
+}
+/* FOOTER */
+footer {
+  text-align: center;
+  padding: 15px;
+  background: #101010;
+  color: white;
+}
+
+/* RESPONSIVE */
+@media(max-width: 768px) {
+  .nav-links {
+    position: absolute;
+    top: 70px;
+    right: 0;
+    width: 180px;
+    background: #000;
+    flex-direction: column;
+    gap: 25px;
+    padding: 20px;
+    display: none;
+  }
+
+  .nav-links.active {
+    display: flex;
+  }
+
+  .hamburger {
+    display: block;
+  }
+}
+
+/* 🔥 POPUP LOGO ANIMATION */
+#popupLogo{
+  
+ 
+  
+  transition:0.4s ease-in-out;
+  border-radius:10px;
+  box-shadow:0 0 12px rgba(0,0,0,0.3);
+   position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 200px;  /* You can adjust */
+    border-radius: 10px;
+    z-index: 9999; /* <--- IMPORTANT */
+    display: none;
+}
+
+#popupLogo.show{
+  transform:scale(1);
+}
+.logo-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.6);
+    backdrop-filter: blur(4px);
+    display: none;
+    z-index: 9998;
+}

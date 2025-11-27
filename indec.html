@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Responsive Landing Page Design using HTML,CSS,JS</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <div class="logo-overlay"></div>
+  <img id="popupLogo" src="images/Default_Logo.png" class="logo-popup">
+
+  <header>
+  <nav class="navbar">
+    <div class="logo" onclick="showPopupLogo()">
+      <img src="./images/Default_Logo.png"  id="mainLogo" alt="Logo">
+    </div>
+<button class="hamburger" onclick="toggleMenu()">☰</button>
+    <ul class="nav-links" id="menu">
+      <li><a href="#">Home</a></li>
+      <li><a href="#">History</a></li>
+      <li><a href="#">Register</a></li>
+    </ul>
+
+    
+  </nav>
+</header>
+<!-- LANDING SECTION -->
+<section class="hero">
+    <div class="content">
+        <h1>Welcome to Our WEBSITE</h1>
+        <p>Your journey starts here with MAARA</p>
+        <button class="login-btn">Login</button>
+    </div>
+</section>
+
+<section class="cards">
+  <div class="card card1">
+    <h2>COOL DRINKS</h2>
+    
+    <button class="btn">View More</button>
+</div>
+  <div class="card card2">
+    <h2>JUICE</h2>
+    
+    <button class="btn">View More</button>
+
+</div>
+<div class="card card3">
+    <h2>WATER</h2>
+    
+    <button class="btn">View More</button>
+</div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  © 2025 | Designed by Anusuya +91-9000000000
+</footer>
+<script src="responsive.js"></script>
+</body>
+</html>
